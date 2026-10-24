@@ -1,0 +1,9 @@
+{
+  "framework": null,
+  "buildCommand": "npm run build -w client && node scripts/stage-public.mjs",
+  "outputDirectory": "public",
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api" },
+    { "source": "/((?!api/|assets/|.*\\..*).*)", "destination": "/index.html" }
+  ]
+}
