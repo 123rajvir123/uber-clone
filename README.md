@@ -2,9 +2,9 @@
 
 A ride-hailing demo in the shape of the Sheryians MERN masterclass: riders book a car, moto, or auto, a nearby captain accepts, and the trip starts with a 6-digit OTP.
 
-Vercel deployment: https://uber-clone-omega-gilt.vercel.app (database setup pending; login and bookings require a persistent Postgres connection).
+Live site: https://uber-clone-omega-gilt.vercel.app
 
-Maps and fares use OpenStreetMap, so the app runs without a Google Maps billing account. The Vercel deployment needs `DATABASE_URL` for a Postgres database before accounts and rides work. On your machine it uses a SQLite file.
+Maps and fares use OpenStreetMap, so the app runs without a Google Maps billing account. The live site stores accounts and rides in Neon Postgres. On your machine it uses a SQLite file.
 
 ## Run
 
