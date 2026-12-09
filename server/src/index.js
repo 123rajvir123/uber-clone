@@ -450,6 +450,7 @@ app.post('/api/rides/:id/pay', auth('user'), wrap(async (req, res) => {
 app.post('/api/rides/:id/end', auth('captain'), wrap(async (req, res) => {
   const existing = await getRide(req.params.id);
   if (!existing || existing.captain_id !== req.auth.id) throw new HttpError(404, 'Ride not found');
+  if (existing.status === 'ongoing' && !existing.paid) throw new HttpError(400, 'Wait for the rider to confirm cash payment');
   const ride = await endRide(existing.id, req.auth.id);
   if (!ride) throw new HttpError(400, 'Ride is not in progress');
   await emitTo(findUserById, ride.user_id, 'ride-ended', await presentRide(ride, { includeOtp: false }));
