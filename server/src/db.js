@@ -346,7 +346,7 @@ export async function startRide(rideId, captainId) {
 export async function endRide(rideId, captainId) {
   const ok = await changed(
     `UPDATE rides SET status = 'completed'
-     WHERE id = ? AND captain_id = ? AND status = 'ongoing'
+     WHERE id = ? AND captain_id = ? AND status = 'ongoing' AND paid = 1
      RETURNING id`,
     [rideId, captainId]
   );
